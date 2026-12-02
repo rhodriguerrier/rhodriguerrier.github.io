@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CEFFYL maps every pixel of a deformable object to an amodal set of points on its canonical rest-pose shape, and tracks points through this shared canonical space.">
+  <meta property="og:title" content="CEFFYL: Modelling Deformable Object Shape for Improved Point Tracking"/>
+  <meta property="og:description" content="CEFFYL maps every pixel of a deformable object to an amodal set of points on its canonical rest-pose shape, and tracks points through this shared canonical space."/>
+  <meta property="og:url" content="https://rhodriguerrier.github.io/CEFFYL/"/>
+  <meta property="og:image" content="static/images/main.jpg"/>
+
+  <title>CEFFYL: Modelling Deformable Object Shape for Improved Point Tracking</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/ceffyl.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+<!-- Title -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            <span class="ceffyl-name">CEFFYL</span>: Modelling Deformable Object Shape for Improved Point Tracking
+          </h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://rhodriguerrier.github.io/" target="_blank">Rhodri Guerrier</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://ahmaddarkhalil.github.io/" target="_blank">Ahmad Dar Khalil</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://adamharley.com/" target="_blank">Adam W. Harley</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://dimadamen.github.io/" target="_blank">Dima Damen</a><sup>1</sup></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University of Bristol &nbsp;&nbsp; <sup>2</sup>Meta Reality Labs Research</span>
+          </div>
+
+          <div class="publication-links">
+            <!-- TODO: replace the three "#" links once the paper / code are public -->
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark placeholder-link" title="Coming soon">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (coming soon)</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark placeholder-link" title="Coming soon">
+                <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv (coming soon)</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark placeholder-link" title="Coming soon">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code (coming soon)</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser -->
+<section class="section teaser-section">
+  <div class="container is-max-widescreen">
+    <img class="figure" src="static/images/main.jpg" alt="CEFFYL dense canonical correspondence on four long Showground videos">
+    <p class="figure-caption">
+      <b>CEFFYL</b> maps each pixel of the horse to a canonical shape, along with predictions for self-occluded pixels via an
+      amodal pointmap representation. Four examples from the long-term Showground benchmark: dense correspondence is robust
+      over long time spans and large pose variations.
+    </p>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Point tracking algorithms have consistently struggled with long-term and complex motion of objects. We introduce
+            CEFFYL, a shape modelling method that utilises <b>C</b>anonical shape <b>E</b>mbeddings and <b>F</b>eature
+            <b>F</b>iltering to <b>Y</b>ield <b>L</b>ong-term point tracks. Specifically, we model the amodal representation
+            of each pixel as a set of points on the rest pose of the object category. Once this mapping is established,
+            correspondence and point tracking is estimated from this shared canonical space.
+            We additionally learn a richer descriptor feature for local correspondences within the canonical space.
+            We train CEFFYL on synthetic data of horses, particularly difficult objects to track due to their deformable
+            nature and complex leg motion at speed. CEFFYL outperforms state-of-the-art point tracker AllTracker by 8.9 and
+            15.2 points on Horse10 and long Showground videos, respectively. We also outperform the single-frame DualPM shape
+            model, the most recent work of this type, increasing performance by 7.9 and 8.1 points on the same metrics.
+            We demonstrate generality to additional categories by training dog and cat models, with comparable gains (13.4
+            and 15.6 points respectively over AllTracker).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results videos -->
+<section class="section" id="videos">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">CEFFYL vs. AllTracker</h2>
+    <p class="section-intro">
+      Each video compares AllTracker (given the same SAM3 crop as CEFFYL) with the category-specific CEFFYL model and the
+      jointly trained CEFFYL-Joint (horses, dogs and cats). <b>Top row:</b> point tracks, where coloured dots are
+      predictions and <span class="yellow-key">yellow lines</span> show the error to the ground truth (hollow dots: the
+      ground-truth point is occluded). <b>Middle row:</b> every pixel coloured by its predicted position in the canonical
+      space (CEFFYL) and the ground-truth points. <b>Bottom row:</b> the predicted 3D canonical reconstruction, with the
+      four amodal layers in different colours. AllTracker has no canonical space, so it only has tracks.
+      Numbers are d<sub>avg</sub> for that video.
+    </p>
+
+    <div class="tabs is-centered is-toggle is-toggle-rounded bench-tabs">
+      <ul id="bench-tabs"></ul>
+    </div>
+    <div class="buttons is-centered" id="video-buttons"></div>
+    <div class="video-wrap">
+      <video id="result-video" controls muted loop playsinline autoplay preload="metadata"></video>
+    </div>
+    <p class="has-text-centered video-note" id="video-note"></p>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="section hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <img class="figure" src="static/images/architecture.jpg" alt="CEFFYL architecture">
+    <p class="figure-caption">
+      <b>CEFFYL architecture.</b> DINOv2 features are extracted from SAM3-generated object crops. Per-frame spatial attention
+      is calculated before these features read and write information between learned temporal aggregation tokens. Lastly,
+      DPT heads upsample features back to the original image resolution and predict shared canonical pointmaps, occupancy
+      volumes and descriptors. Points are tracked by matching in the shared canonical space, re-ranked by the descriptors.
+    </p>
+  </div>
+</section>
+
+<!-- Main results -->
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <p class="section-intro">
+      Tracking accuracy d<sub>avg</sub> on Horse10, PFERD and our long-term Showground horse benchmark. "+SAM3" methods
+      are given the same SAM3 object crop as CEFFYL. Best in <b>bold</b>, second <u>underlined</u>.
+    </p>
+    <div class="table-container">
+      <table class="table is-hoverable is-fullwidth results-table">
+        <thead>
+          <tr><th>Model</th><th></th><th>Horse10</th><th>PFERD</th><th>Showground</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CoTracker3</td><td></td><td>46.7</td><td>50.6</td><td>23.1</td></tr>
+          <tr><td>AllTracker</td><td></td><td>49.0</td><td>55.3</td><td>38.6</td></tr>
+          <tr><td>PointSt3R</td><td></td><td>47.6</td><td>51.5</td><td>41.2</td></tr>
+          <tr><td>DINOv2 NN</td><td></td><td>40.3</td><td>50.5</td><td>47.6</td></tr>
+          <tr><td>DINO-Tracker</td><td></td><td>42.5</td><td>51.6</td><td>&ndash;</td></tr>
+          <tr><td>GeoAware-SC</td><td></td><td>45.6</td><td>48.3</td><td>48.2</td></tr>
+          <tr><td>MARCO</td><td></td><td>49.3</td><td>54.2</td><td>50.0</td></tr>
+          <tr><td>DensePose-CSE</td><td></td><td>37.3</td><td>56.0</td><td>34.1</td></tr>
+          <tr><td>OmniX</td><td></td><td>19.7</td><td>35.8</td><td>1.4</td></tr>
+          <tr class="group-end"><td>St4RTrack</td><td></td><td>12.2</td><td>40.7</td><td>7.7</td></tr>
+          <tr><td>CoTracker3</td><td>+SAM3</td><td>48.9</td><td>67.7</td><td>36.1</td></tr>
+          <tr><td>AllTracker</td><td>+SAM3</td><td>54.3</td><td>65.5</td><td>47.1</td></tr>
+          <tr><td>PointSt3R</td><td>+SAM3</td><td>51.7</td><td>63.5</td><td>42.4</td></tr>
+          <tr><td>DINOv2 NN</td><td>+SAM3</td><td>45.6</td><td>69.7</td><td>58.5</td></tr>
+          <tr><td>DINO-Tracker</td><td>+SAM3</td><td>46.0</td><td>63.4</td><td>&ndash;</td></tr>
+          <tr><td>GeoAware-SC</td><td>+SAM3</td><td>48.0</td><td>64.1</td><td>52.9</td></tr>
+          <tr><td>MARCO</td><td>+SAM3</td><td>54.8</td><td>73.3</td><td><u>59.0</u></td></tr>
+          <tr><td>DensePose-CSE</td><td>+SAM3</td><td>38.8</td><td>57.6</td><td>42.2</td></tr>
+          <tr><td>OmniX</td><td>+SAM3</td><td>5.9</td><td>25.4</td><td>1.4</td></tr>
+          <tr class="group-end"><td>St4RTrack</td><td>+SAM3</td><td>21.9</td><td>38.0</td><td>24.6</td></tr>
+          <tr><td>DualPM</td><td></td><td><u>55.3</u></td><td><u>76.8</u></td><td>54.2</td></tr>
+          <tr class="ours"><td>CEFFYL (ours)</td><td></td><td><b>63.2</b></td><td><b>84.0</b></td><td><b>62.3</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="title is-4 has-text-centered table-gap">Other animals and joint training</h3>
+    <p class="section-intro">
+      d<sub>avg<sub> for CEFFYL trained on different animals as well as a jointly trained model.
+    </p>
+    <div class="table-container">
+      <table class="table is-hoverable is-fullwidth results-table">
+        <thead>
+          <tr><th>Model</th><th>Horse10</th><th>SG Horse</th><th>SG Dog</th><th>SG Cat</th><th>SG All</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AllTracker</td><td>49.0</td><td>38.6</td><td>42.4</td><td>36.0</td><td>39.0</td></tr>
+          <tr class="group-end"><td>AllTracker + SAM3</td><td>54.3</td><td>47.1</td><td>51.2</td><td>36.1</td><td>44.8</td></tr>
+          <tr><td>CEFFYL-Horse (default)</td><td><u>63.2</u></td><td><u>62.3</u></td><td>55.3</td><td>36.5</td><td>51.4</td></tr>
+          <tr><td>CEFFYL-Dog</td><td>52.8</td><td>55.8</td><td><u>64.6</u></td><td>50.3</td><td><u>56.9</u></td></tr>
+          <tr class="group-end"><td>CEFFYL-Cat</td><td>47.3</td><td>54.2</td><td>60.9</td><td><u>51.7</u></td><td>55.6</td></tr>
+          <tr class="ours"><td>CEFFYL-Joint</td><td><b>64.5</b></td><td><b>62.5</b></td><td><b>65.5</b></td><td><b>55.6</b></td><td><b>61.2</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Showground benchmark -->
+<section class="section hero is-light">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">The Showground Benchmark</h2>
+    <p class="section-intro">
+      We introduce Showground, a long-term point tracking benchmark of horses, dogs and cats (10 videos each), with dense
+      manual annotations over long, fast-moving sequences.
+    </p>
+    <img class="figure" src="static/images/showground_annotations.jpg" alt="Showground annotation examples">
+    <p class="figure-caption">
+      Examples of Showground annotations. Each row shows the query frame and three evaluation frames (out of an average of
+      180 annotated frames per sequence), equally spread across the video. Rows 1&ndash;2: SG Horse, rows 3&ndash;4: SG Dog,
+      rows 5&ndash;6: SG Cat. Coloured points are the ground truth; unfilled points are occluded.
+    </p>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{guerrier2026ceffyl,
+  title={{CEFFYL}: Modelling Deformable Object Shape for Improved Point Tracking},
+  author={Guerrier, Rhodri and Dar Khalil, Ahmad and Harley, Adam W. and Damen, Dima},
+  journal={arXiv preprint},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+<!-- Acknowledgements -->
+<section class="section is-small">
+  <div class="container is-max-desktop">
+    <h2 class="title is-4">Acknowledgements</h2>
+    <p class="ack">
+      This work was supported by EPSRC Program Grant Visual AI (EP/T028572/1). R. Guerrier is supported by EPSRC Doctoral
+      Training Program (DTP). A. W. Harley participated in an advisory capacity; no models or data were accessed by Meta.
+      The authors acknowledge the use of resources provided by the Isambard-AI National AI Research Resource (AIRR).
+      Isambard-AI is operated by the University of Bristol and is funded by the UK Government's Department for Business,
+      Innovation, Science and Trade (DBIST) via UK Research and Innovation; and the Science and Technology Facilities Council
+      [ST/AIRR/I-A-I/1023].
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
+            which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="static/js/ceffyl.js"></script>
+</body>
+</html>
