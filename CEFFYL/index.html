@@ -150,11 +150,15 @@
       We introduce Showground, a long-term point tracking benchmark of horses, dogs and cats (10 videos each), with dense
       manual annotations over long, fast-moving sequences.
     </p>
-    <div class="video-wrap">
-      <video controls muted loop playsinline preload="metadata">
-        <source src="static/videos/showground_annotations.mp4" type="video/mp4">
-      </video>
+    <!-- carousel of the 30 annotation videos (filled in by static/js/ceffyl.js) -->
+    <div class="sg-carousel">
+      <button class="sg-nav" id="sg-prev" aria-label="Previous videos">&#8249;</button>
+      <div class="sg-viewport">
+        <div class="sg-track" id="sg-track"></div>
+      </div>
+      <button class="sg-nav" id="sg-next" aria-label="Next videos">&#8250;</button>
     </div>
+    <p class="sg-counter" id="sg-counter"></p>
     <p class="figure-caption">
       Ground-truth annotations for all 30 Showground videos (10 SG Horse, 10 SG Dog, 10 SG Cat), showing only the
       annotated frames (on average 180 per video), played at speed. Each colour is one tracked point; filled points are

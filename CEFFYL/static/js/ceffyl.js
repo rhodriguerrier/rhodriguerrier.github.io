@@ -64,3 +64,70 @@ const VIDEOS = {
   });
   selectBench(1);
 })();
+
+// Showground annotation carousel: one clip per video, 3 visible at a time (1 on narrow screens), prev / next buttons.
+// Only the visible clips are loaded and played.
+const SG_VIDEOS = {
+  horse: [
+    "dressage_001_Left_152", "jumping_billy_twomey_2014_Left_1", "jumping_billy_twomey_2014_Right_53",
+    "jumping_brno_001_Left_6", "jumping_brno_001_Right_43", "jumping_brno_004_Left_0", "jumping_brno_004_Right_36",
+    "jumping_florida_2014_Left_39", "jumping_florida_2014_Right_10", "jumping_roger_bost_2014_Right_1",
+  ],
+  dog: [
+    "9njRbGad_HA_0000-0026", "BbhuRkGLyto_0008-0023", "HRb5KjzO_Zo_0031-0056", "HTifREV82gY_0008-0034",
+    "K7EdE7vwFn4_0004-0041", "M_ptAZRXttM_0012-0033", "bUdvy7iXpvI_0013-0054", "bUdvy7iXpvI_0070-0103",
+    "ciEYbjQDvIw_0007-0051", "kkBcfMUc-ew_0008-0049",
+  ],
+  cat: [
+    "25_fIVYBm3s_25-50s", "HLXkQTAX4zQ_12-35s", "HlzBGfAEKwA_19-33s", "IZ2Jf1WRfGc_24.3-55s", "IZ2Jf1WRfGc_5-19s",
+    "Id6Kiu0t7P4_24-41s", "LK4pZyvJt3k_2-26s", "PjBcaPYJPqg_29-67s", "TyaSe3GLdlw_30-47s", "VnEF9uZ32xc_0-21s",
+  ],
+};
+const SG_NAMES = { horse: "SG Horse", dog: "SG Dog", cat: "SG Cat" };
+const SG_PLAYBACK_RATE = 1 / 6;  // clips are encoded at 30 fps; 1/6 plays them at 5 fps (~ real time)
+
+(function () {
+  const track = document.getElementById("sg-track");
+  if (!track) return;
+  const counter = document.getElementById("sg-counter");
+  const items = [];
+  Object.entries(SG_VIDEOS).forEach(([sp, seqs]) => seqs.forEach((seq) => {
+    const item = document.createElement("div");
+    item.className = "sg-item";
+    const v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.defaultPlaybackRate = SG_PLAYBACK_RATE;
+    v.addEventListener("loadedmetadata", () => { v.playbackRate = SG_PLAYBACK_RATE; });
+    v.dataset.src = `static/videos/showground/${sp}__${seq}.mp4`;
+    const label = document.createElement("div");
+    label.className = "sg-label";
+    label.textContent = `${SG_NAMES[sp]} · ${seq}`;
+    item.appendChild(v); item.appendChild(label);
+    track.appendChild(item);
+    items.push(v);
+  }));
+
+  let start = 0;
+  const perView = () => (window.innerWidth < 768 ? 1 : 3);
+
+  function show() {
+    const n = perView();
+    const pages = Math.ceil(items.length / n);
+    start = ((start % (pages * n)) + pages * n) % (pages * n);       // wrap around at both ends
+    track.style.transform = `translateX(-${(start / n) * 100}%)`;
+    items.forEach((v, i) => {
+      if (i >= start && i < start + n) {
+        if (!v.src) v.src = v.dataset.src;
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+    counter.textContent = `${start + 1}–${Math.min(start + n, items.length)} of ${items.length}`;
+  }
+
+  document.getElementById("sg-prev").onclick = () => { start -= perView(); show(); };
+  document.getElementById("sg-next").onclick = () => { start += perView(); show(); };
+  window.addEventListener("resize", () => { start -= start % perView(); show(); });
+  show();
+})();

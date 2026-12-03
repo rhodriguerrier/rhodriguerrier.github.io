@@ -132,3 +132,75 @@ pre {
   .publication-authors { font-size: 1rem !important; }
   .hero-body { padding-left: 1rem; padding-right: 1rem; }
 }
+
+/* Showground annotation carousel */
+.sg-carousel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sg-viewport {
+  overflow: hidden;
+  flex: 1;
+}
+
+.sg-track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.sg-item {
+  flex: 0 0 33.3333%;
+  padding: 0 0.35rem;
+  box-sizing: border-box;
+}
+
+.sg-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sg-label {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  word-break: break-all;
+}
+
+.sg-nav {
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: none;
+  border-radius: 50%;
+  background: #363636;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sg-nav:hover {
+  background: #000;
+}
+
+.sg-counter {
+  margin-top: 0.6rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  .sg-item {
+    flex-basis: 100%;
+  }
+}
