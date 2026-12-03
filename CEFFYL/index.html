@@ -213,11 +213,15 @@
       We introduce Showground, a long-term point tracking benchmark of horses, dogs and cats (10 videos each), with dense
       manual annotations over long, fast-moving sequences.
     </p>
-    <img class="figure" src="static/images/showground_annotations.jpg" alt="Showground annotation examples">
+    <div class="video-wrap">
+      <video controls muted loop playsinline preload="metadata">
+        <source src="static/videos/showground_annotations.mp4" type="video/mp4">
+      </video>
+    </div>
     <p class="figure-caption">
-      Examples of Showground annotations. Each row shows the query frame and three evaluation frames (out of an average of
-      180 annotated frames per sequence), equally spread across the video. Rows 1&ndash;2: SG Horse, rows 3&ndash;4: SG Dog,
-      rows 5&ndash;6: SG Cat. Coloured points are the ground truth; unfilled points are occluded.
+      Ground-truth annotations for all 30 Showground videos (10 SG Horse, 10 SG Dog, 10 SG Cat), showing only the
+      annotated frames (on average 180 per video), played at speed. Each colour is one tracked point; filled points are
+      visible and unfilled points are occluded.
     </p>
   </div>
 </section>
