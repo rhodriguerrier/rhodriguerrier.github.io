@@ -84,7 +84,7 @@ const SG_VIDEOS = {
   ],
 };
 const SG_NAMES = { horse: "SG Horse", dog: "SG Dog", cat: "SG Cat" };
-const SG_PLAYBACK_RATE = 1 / 6;  // clips are encoded at 30 fps; 1/6 plays them at 5 fps (~ real time)
+const SG_PLAYBACK_RATE = 1;  // clips are encoded at 30 fps (every video frame; points on the annotated frames)
 
 (function () {
   const track = document.getElementById("sg-track");
@@ -98,7 +98,7 @@ const SG_PLAYBACK_RATE = 1 / 6;  // clips are encoded at 30 fps; 1/6 plays them 
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
     v.defaultPlaybackRate = SG_PLAYBACK_RATE;
     v.addEventListener("loadedmetadata", () => { v.playbackRate = SG_PLAYBACK_RATE; });
-    v.dataset.src = `static/videos/showground/${sp}__${seq}.mp4`;
+    v.dataset.src = `static/videos/showground_allframes/${sp}__${seq}.mp4`;
     const label = document.createElement("div");
     label.className = "sg-label";
     label.textContent = `${SG_NAMES[sp]} · ${seq}`;
